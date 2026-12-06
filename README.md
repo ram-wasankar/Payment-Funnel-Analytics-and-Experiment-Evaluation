@@ -12,7 +12,7 @@ The dataset contains 8,000 synthetic customers and 30,397 events. The generator 
 | Conversion, treatment | 79.83% |
 | Conversion lift (95% CI) | +3.36 pp [1.55, 5.17] |
 | Regression-adjusted conversion lift | +3.11 pp |
-| Upper 95% confidence bound for refund deterioration | +0.92 pp |
+| Upper end of the 95% CI for refund lift | +0.92 pp |
 | Allowed refund deterioration | +0.50 pp |
 
 The decision rule keeps control. The conversion estimate improved on this dataset, but the refund interval exceeded the guardrail. See the [results](results/RESULTS.md) for the denominators and [methods](METHODS.md) for the statistical plan.
