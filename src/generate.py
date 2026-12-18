@@ -9,6 +9,8 @@ SEED = 20261110
 
 def generate(n=8000, seed=SEED):
     """One randomized customer and one checkout per row. No real payment data."""
+    if n < 0:
+        raise ValueError("Customer count must be nonnegative")
     rng = np.random.default_rng(seed)
     customers, events = [], []
     for i in range(n):
