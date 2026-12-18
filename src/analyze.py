@@ -70,7 +70,7 @@ def adjusted_effect(facts):
 
 def allocation_check(control, treatment):
     if min(control, treatment) <= 0:
-        return {"p_value": 0.0, "pass": False}
+        return {"p_value": 0.0, "pass": False, "threshold": .001}
     p = float(chisquare([control, treatment]).pvalue)
     return {"p_value": p, "pass": p >= .001, "threshold": .001}
 
