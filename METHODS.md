@@ -23,7 +23,7 @@ Retries can produce multiple authorization events. All outcome flags are collaps
 - Primary estimator: treatment minus control conversion, intention to treat.
 - Interval: normal approximation with unpooled sample variances; two-sided 95%. This is appropriate for the large arm counts here; sparse outcomes need a more suitable interval.
 - Power: normal approximation for two independent proportions; baseline 0.70, absolute MDE 0.03, alpha 0.05, power 0.80, equal allocation; 3,554 per arm. The baseline is a planning assumption, not the observed control rate.
-- SRM: chi-square goodness-of-fit against equal allocation; fail at p < 0.001. Passing does not prove assignment integrity.
+- Sample ratio mismatch (SRM): chi-square goodness-of-fit against equal allocation; fail at p < 0.001. Passing does not prove assignment integrity.
 - Guardrail: upper endpoint of the two-sided 95% interval for refunds per exposed customer must be below +0.005. This is a conservative non-inferiority rule. A nonsignificant refund difference is not a safety pass.
 - Adjustment: OLS linear probability regression on treatment, centered pre-treatment conversion propensity, customer segment, and merchant-segment dummies. HC1 heteroskedasticity-robust covariance; no post-treatment variables. Supporting estimate only.
 - Segments: exploratory risk differences and 95% intervals; no multiplicity adjustment or confirmatory subgroup claims. Regression controls for mix but does not prove heterogeneous treatment effects.
