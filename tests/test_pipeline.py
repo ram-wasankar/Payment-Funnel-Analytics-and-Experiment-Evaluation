@@ -70,6 +70,14 @@ class PipelineTests(unittest.TestCase):
         se = np.sqrt((1/3 + .25)/4)
         self.assertAlmostEqual(out["ci95"][0], .25-norm.ppf(.975)*se)
 
+    def test_invalid_input_guards(self):
+        with self.assertRaises(ValueError):
+            generate(-1)
+        for invalid in ([0, np.nan], [[0], [1]], [0, np.inf]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                difference(invalid, [0, 1])
+        self.assertEqual(allocation_check(0, 10)["threshold"], .001)
+
     def test_allocation_check_catches_mismatch(self):
         self.assertTrue(allocation_check(100, 100)["pass"])
         self.assertFalse(allocation_check(900, 100)["pass"])
