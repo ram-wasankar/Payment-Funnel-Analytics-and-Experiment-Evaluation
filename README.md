@@ -15,7 +15,7 @@ The dataset contains 8,000 synthetic customers and 30,397 events. The generator 
 | Upper end of the 95% CI for refund lift | +0.92 pp |
 | Allowed refund deterioration | +0.50 pp |
 
-The decision rule keeps control. The conversion estimate improved on this dataset, but the refund interval exceeded the guardrail. See the [results](results/RESULTS.md) for the denominators and [methods](METHODS.md) for the statistical plan.
+The decision rule keeps control. The conversion estimate improved on this dataset, but the upper endpoint of the refund interval exceeded the guardrail. All lifts and the guardrail margin in the table are expressed in percentage points (pp). See the [results](results/RESULTS.md) for the denominators and [methods](METHODS.md) for the statistical plan.
 
 ![Payment funnel and experiment results](results/dashboard.svg)
 
