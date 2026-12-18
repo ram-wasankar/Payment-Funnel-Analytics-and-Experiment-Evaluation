@@ -24,6 +24,8 @@ def checkout_facts(customers, events):
 
 def difference(control, treatment):
     a, b = np.asarray(control, dtype=float), np.asarray(treatment, dtype=float)
+    if a.ndim != 1 or b.ndim != 1 or not np.isfinite(a).all() or not np.isfinite(b).all():
+        raise ValueError("Experiment arms must contain finite one-dimensional observations")
     if min(len(a), len(b)) < 2:
         raise ValueError("At least two observations per arm required")
     delta = float(b.mean() - a.mean())
