@@ -31,7 +31,7 @@ python -m src.report
 python -m unittest discover -s tests -v
 ```
 
-The generator writes the CSV inputs under `data/`. The report writes dashboard exports under `results/`. The [recorded metrics](results/metrics.json) include input hashes.
+`src.generate` writes `data/customers.csv` and `data/events.csv`. `src.analyze` writes the checkout facts, cohort and segment CSVs, and [metrics with input hashes](results/metrics.json). `src.report` uses those analysis outputs to render the [dashboard preview](results/dashboard.svg) and [results report](results/RESULTS.md).
 
 ## Run the SQL in PostgreSQL
 
