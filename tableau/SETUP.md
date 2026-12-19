@@ -23,6 +23,6 @@ Use a 1200 × 760 dashboard, white background, charcoal text, muted gray for con
 1. **KPI row:** conversion, authorization failure, retry uptake, abandonment, refunds per exposed. Show arm labels and denominator definitions.
 2. **Cohort trend:** week on Columns, Conversion on Rows, variant on Color. Include customer and merchant segment filters.
 3. **Failure/retry breakdown:** merchant segment on Rows; Authorization Failure and Retry Uptake as separate measures. Do not imply mutually exclusive stages: a retried checkout can also convert.
-4. **Experiment detail:** connect `results/segments.csv` for exploratory segment lift with lower/upper CI fields. Label it exploratory. Keep global SRM/guardrail results from metrics.json visible as a text note; filtering descriptive charts must not silently recalculate the global experiment decision.
+4. **Experiment detail:** connect `results/segments.csv` and use `lift_pp`, `lower_pp`, and `upper_pp` as percentage-point values. Use `dimension` to select customer or merchant segments. Label the chart exploratory. Keep global SRM and guardrail results from [metrics.json](../results/metrics.json) visible as a text note. Keep that decision fixed when filtering the descriptive charts.
 
 The checked-in [dashboard preview](../results/dashboard.svg) is generated with Matplotlib. The CSVs are ready for Tableau, and this file specifies the worksheets; no `.twb` or published Tableau dashboard is included.
