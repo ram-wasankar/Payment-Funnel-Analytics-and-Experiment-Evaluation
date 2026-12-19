@@ -12,7 +12,7 @@ The experiment randomizes customers 50/50 before checkout, with one checkout per
 | Submission | Customers submitting payment | All assigned customers |
 | Authorization failure | Checkouts with at least one decline | Submitted checkouts |
 | Retry uptake | Checkouts with a retry | Checkouts with at least one decline |
-| Abandonment | Started checkouts without capture | All assigned customers |
+| Abandonment | Checkouts without capture, including failed payments | All assigned customers |
 | Refund guardrail, ITT | Customers with refund | All assigned customers |
 | Conditional refund rate, descriptive | Captured checkouts refunded | Captured checkouts |
 
