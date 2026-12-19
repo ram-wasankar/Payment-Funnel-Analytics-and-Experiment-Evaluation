@@ -1,4 +1,5 @@
--- Explicit Monday weeks and UTC avoid session-timezone changes in cohort definitions.
+-- Group by the UTC Monday of assignment, so retries and refunds stay in the
+-- customer's original cohort. Counts can be summed before computing rates.
 CREATE VIEW weekly_cohorts AS
 SELECT DATE_TRUNC('week', assigned_at AT TIME ZONE 'UTC')::date AS cohort_week,
        variant, customer_segment, merchant_segment,
