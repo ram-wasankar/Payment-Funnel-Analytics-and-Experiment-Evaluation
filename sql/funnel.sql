@@ -12,6 +12,7 @@ FROM customers c LEFT JOIN events e ON c.checkout_id=e.checkout_id
 GROUP BY c.customer_id, c.checkout_id, c.variant, c.customer_segment,
          c.merchant_segment, c.prior_conversion, c.assigned_at;
 
+-- Limit this view to authorization outcomes. Event ID breaks timestamp ties.
 CREATE VIEW authorization_sequence AS
 SELECT checkout_id, event_at, event_type, attempt,
        ROW_NUMBER() OVER (PARTITION BY checkout_id ORDER BY event_at, event_id) AS authorization_number,
