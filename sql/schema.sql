@@ -1,4 +1,6 @@
 -- PostgreSQL. CSVs are regenerated locally; no customer data is committed.
+-- The primary key represents the assignment unit. The unique checkout key
+-- gives each assigned customer one checkout and links it to any number of events.
 CREATE TABLE customers (
     customer_id text PRIMARY KEY,
     checkout_id text UNIQUE NOT NULL,
