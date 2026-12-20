@@ -43,10 +43,17 @@ def generate(n=8000, seed=SEED):
             event("payment_captured", 30)
             if rng.random() < .025:
                 event("refund_issued", 5 * 86400)
-    columns = ["customer_id", "checkout_id", "variant", "customer_segment", "merchant_segment",
-               "prior_conversion", "assigned_at"]
-    return (pd.DataFrame(customers, columns=columns),
-            pd.DataFrame(events, columns=["event_id", "checkout_id", "event_type", "event_at", "attempt"]))
+    columns = [
+        "customer_id", "checkout_id", "variant", "customer_segment",
+        "merchant_segment", "prior_conversion", "assigned_at",
+    ]
+    return (
+        pd.DataFrame(customers, columns=columns),
+        pd.DataFrame(
+            events,
+            columns=["event_id", "checkout_id", "event_type", "event_at", "attempt"],
+        ),
+    )
 
 
 def main():
