@@ -16,7 +16,7 @@ The experiment randomizes customers 50/50 before checkout, with one checkout per
 | Refund guardrail, ITT | Customers with refund | All assigned customers |
 | Conditional refund rate, descriptive | Captured checkouts refunded | Captured checkouts |
 
-Retries can produce multiple authorization events. All outcome flags are collapsed to one row per checkout before joining dimensions. Never compute checkout conversion by dividing captures by total event count. Weekly cohorts use Monday starts in UTC; export additive counts and calculate ratios after aggregation.
+Retries can produce multiple authorization events. All outcome flags are collapsed to one row per checkout before joining dimensions. Never compute checkout conversion by dividing captures by total event count. Weekly cohorts use Monday starts in UTC; export additive counts and calculate ratios after aggregation. The SQL summary returns `NULL` for authorization failure rate when a group has zero submissions, and for retry uptake when it has zero declines.
 
 ## Statistical plan
 
