@@ -17,7 +17,13 @@ def checkout_facts(customers, events):
     facts = customers.merge(flags, left_on="checkout_id", right_index=True, how="left", validate="one_to_one")
     for name in ["payment_submitted", "authorization_failed", "payment_retried", "payment_captured", "refund_issued"]:
         facts[name] = (facts.get(name, pd.Series(0, index=facts.index)).fillna(0) > 0).astype(int)
-    facts["cohort_week"] = pd.to_datetime(facts.assigned_at, utc=True).dt.tz_localize(None).dt.to_period("W-SUN").dt.start_time.dt.strftime("%Y-%m-%d")
+    facts["cohort_week"] = (
+        pd.to_datetime(facts.assigned_at, utc=True)
+        .dt.tz_localize(None)
+        .dt.to_period("W-SUN")
+        .dt.start_time
+        .dt.strftime("%Y-%m-%d")
+    )
     facts["abandoned"] = 1 - facts.payment_captured
     return facts
 
