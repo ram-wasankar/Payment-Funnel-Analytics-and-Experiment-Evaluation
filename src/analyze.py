@@ -103,9 +103,18 @@ def summary(facts):
 
 def export_cohorts(facts):
     keys = ["cohort_week", "variant", "customer_segment", "merchant_segment"]
-    out = facts.groupby(keys).agg(customers=("customer_id", "size"), submitted=("payment_submitted", "sum"),
-        converted=("payment_captured", "sum"), auth_failed=("authorization_failed", "sum"),
-        retried=("payment_retried", "sum"), refunds=("refund_issued", "sum")).reset_index()
+    out = (
+        facts.groupby(keys)
+        .agg(
+            customers=("customer_id", "size"),
+            submitted=("payment_submitted", "sum"),
+            converted=("payment_captured", "sum"),
+            auth_failed=("authorization_failed", "sum"),
+            retried=("payment_retried", "sum"),
+            refunds=("refund_issued", "sum"),
+        )
+        .reset_index()
+    )
     out["abandoned"] = out.customers - out.converted
     return out
 
