@@ -45,4 +45,10 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/funnel.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/cohorts.sql
 ```
 
+`funnel.sql` prints the funnel summary by variant and segment. After loading both SQL files, preview the weekly cohort counts with:
+
+```sh
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'SELECT * FROM weekly_cohorts ORDER BY cohort_week, variant, customer_segment, merchant_segment LIMIT 10;'
+```
+
 The [recorded checks](results/verification.json) use SQLite for the shared SQL logic. To build the dashboard in Tableau Desktop, import `results/cohorts.csv` and follow the [worksheet setup](tableau/SETUP.md). The preview above was built with Python.
