@@ -31,7 +31,7 @@ python -m src.report
 python -m unittest discover -s tests -v
 ```
 
-`src.generate` writes `data/customers.csv` and `data/events.csv`. `src.analyze` writes the checkout facts, cohort and segment CSVs, and [metrics with input hashes](results/metrics.json). `src.report` uses those analysis outputs to render the [dashboard preview](results/dashboard.svg) and [results report](results/RESULTS.md).
+`src.generate` writes `data/customers.csv` and `data/events.csv`. `src.analyze` writes the checkout facts, cohort and segment CSVs, and [metrics with input hashes](results/metrics.json). `src.report` uses those analysis outputs to render the [dashboard preview](results/dashboard.svg) and [results report](results/RESULTS.md). These commands overwrite their output files in `data/` and `results/`. Use a separate checkout to keep a local run alongside the recorded artifacts.
 
 ## Run the SQL in PostgreSQL
 
