@@ -11,9 +11,14 @@ def main():
     m = json.loads(Path("results/metrics.json").read_text())
     facts = pd.read_csv("results/checkout_facts.csv")
     segments = pd.read_csv("results/segments.csv")
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
-                         "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.spines.left": False, "svg.hashsalt": "payment-funnel"})
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans",
+        "font.size": 10,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+        "axes.spines.left": False,
+        "svg.hashsalt": "payment-funnel",
+    })
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.5), facecolor="#fbfbf8")
     colors = ["#8897a6", "#1d615b"]
     for ax in axes:
