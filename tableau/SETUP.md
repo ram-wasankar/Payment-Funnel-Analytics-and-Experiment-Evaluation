@@ -1,6 +1,6 @@
 # Tableau dashboard setup
 
-Run the three Python modules in the README first. Connect Tableau Desktop or Public to `results/cohorts.csv` as a text file. Set `cohort_week` to Date and all counts to Number (whole). One row is week × arm × customer segment × merchant segment. Keep those dimensions available as filters.
+Run the three Python modules in the README first. Connect Tableau Desktop or Public to `results/cohorts.csv` as a text file. Set `cohort_week` to Date and all counts to Number (whole). Each row represents one combination of `cohort_week`, `variant`, `customer_segment`, and `merchant_segment`. Use `variant` to identify the experiment arm and keep all four fields available as filters.
 
 ## Calculated fields
 
