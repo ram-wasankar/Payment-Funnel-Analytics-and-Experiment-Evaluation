@@ -42,6 +42,7 @@ def generate(n=8000, seed=SEED):
         if authorized:
             event("payment_captured", 30)
             if rng.random() < .025:
+                # The offset is measured from checkout start, like the other events.
                 event("refund_issued", 5 * 86400)
     columns = [
         "customer_id", "checkout_id", "variant", "customer_segment",
