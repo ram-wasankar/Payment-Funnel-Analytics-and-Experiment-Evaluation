@@ -133,8 +133,15 @@ def main():
         for value, group in facts.groupby(dimension):
             a, b = [group[group.variant == arm] for arm in ["control", "treatment"]]
             d = difference(a.payment_captured, b.payment_captured)
-            segments.append({"dimension": dimension, "segment": value, "control_n": len(a), "treatment_n": len(b),
-                             "lift_pp": d["difference"]*100, "lower_pp": d["ci95"][0]*100, "upper_pp": d["ci95"][1]*100})
+            segments.append({
+                "dimension": dimension,
+                "segment": value,
+                "control_n": len(a),
+                "treatment_n": len(b),
+                "lift_pp": d["difference"] * 100,
+                "lower_pp": d["ci95"][0] * 100,
+                "upper_pp": d["ci95"][1] * 100,
+            })
     pd.DataFrame(segments).to_csv("results/segments.csv", index=False)
     print(json.dumps(result, indent=2))
 
