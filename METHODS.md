@@ -2,7 +2,7 @@
 
 ## Unit and horizon
 
-The experiment randomizes customers 50/50 before checkout, with one checkout per customer. All 8,000 assigned customers are included. The generator is frozen at seed 20261110; there is one fixed-horizon analysis and no sequential peeking. Assignments span 28 days, with complete five-day refund follow-up for every capture. Synthetic arm labels are stored once in the customer table.
+The generator assigns customers independently before checkout, with a 50% probability of treatment and one checkout per customer. All 8,000 assigned customers are included. The generator is frozen at seed 20261110; there is one fixed-horizon analysis and no sequential peeking. Assignments span 28 days, with complete five-day refund follow-up for every capture. Synthetic arm labels are stored once in the customer table.
 
 ## Metric definitions
 
