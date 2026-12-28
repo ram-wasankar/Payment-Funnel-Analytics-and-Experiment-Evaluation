@@ -46,6 +46,8 @@ psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/funnel.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/cohorts.sql
 ```
 
+If `\copy` reports a missing file, check that both CSVs exist under `data/` on the machine running `psql`. The paths are relative to the directory where you started `psql`.
+
 `funnel.sql` prints the funnel summary by variant and segment. After loading both SQL files, preview the weekly cohort counts with:
 
 ```sh
