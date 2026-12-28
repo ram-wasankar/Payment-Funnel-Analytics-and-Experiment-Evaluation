@@ -47,8 +47,13 @@ class PipelineTests(unittest.TestCase):
             db.executescript(Path("sql/funnel.sql").read_text())
             rows = pd.read_sql("SELECT * FROM checkout_facts ORDER BY checkout_id", db)
             expected = self.facts.sort_values("checkout_id")
-            for sql, python in [("converted", "payment_captured"), ("submitted", "payment_submitted"),
-                                ("auth_failed", "authorization_failed"), ("retried", "payment_retried"), ("refunded", "refund_issued")]:
+            for sql, python in [
+                ("converted", "payment_captured"),
+                ("submitted", "payment_submitted"),
+                ("auth_failed", "authorization_failed"),
+                ("retried", "payment_retried"),
+                ("refunded", "refund_issued"),
+            ]:
                 np.testing.assert_array_equal(rows[sql], expected[python])
             invalid = db.execute("SELECT COUNT(*) FROM authorization_sequence WHERE authorization_number=2 AND previous_result<>'authorization_failed'").fetchone()[0]
             self.assertEqual(invalid, 0)
