@@ -38,6 +38,7 @@ python -m unittest discover -s tests -v
 Create an empty PostgreSQL database, set `DATABASE_URL`, and run these commands after generating the input CSVs:
 
 ```sh
+: "${DATABASE_URL:?Set DATABASE_URL to the empty PostgreSQL database first}"
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/schema.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "\copy customers FROM 'data/customers.csv' CSV HEADER"
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "\copy events FROM 'data/events.csv' CSV HEADER"
