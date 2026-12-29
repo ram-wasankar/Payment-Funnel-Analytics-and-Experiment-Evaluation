@@ -53,6 +53,7 @@ If `\copy` reports a missing file, check that both CSVs exist under `data/` on t
 `funnel.sql` prints the funnel summary by variant and segment. After loading both SQL files, preview the weekly cohort counts with:
 
 ```sh
+: "${DATABASE_URL:?Set DATABASE_URL to the database containing weekly_cohorts}"
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c 'SELECT * FROM weekly_cohorts ORDER BY cohort_week, variant, customer_segment, merchant_segment LIMIT 10;'
 ```
 
