@@ -15,7 +15,7 @@ The dataset contains 8,000 synthetic customers and 30,397 events. The generator 
 | Upper end of the 95% CI for refund lift | +0.92 pp |
 | Allowed refund deterioration | +0.50 pp |
 
-The decision rule keeps control. The observed refund lift can be below the margin and still fail this check. Conversion improved by 3.36 pp, but the refund interval’s upper bound exceeded the allowed increase by 0.42 pp (0.92 − 0.50). All lifts and the guardrail margin in the table are expressed in percentage points (pp). See the [results](results/RESULTS.md) for the denominators and [methods](METHODS.md) for the statistical plan.
+The experiment keeps the control retry policy because the refund guardrail failed. The observed refund lift can be below the margin and still fail this check. Conversion improved by 3.36 pp, but the refund interval’s upper bound exceeded the allowed increase by 0.42 pp (0.92 − 0.50). All lifts and the guardrail margin in the table are expressed in percentage points (pp). See the [results](results/RESULTS.md) for the denominators and [methods](METHODS.md) for the statistical plan.
 
 ![Payment funnel and experiment results](results/dashboard.svg)
 
