@@ -37,7 +37,9 @@ python -m unittest discover -s tests -v
 
 ## Run the SQL in PostgreSQL
 
-Create an empty PostgreSQL database, set `DATABASE_URL`, and run `python -m src.generate` from the repository root to create both input CSVs if needed. The PostgreSQL import does not require the Python analysis or report steps. From the same directory, run:
+1. Create an empty PostgreSQL database and set `DATABASE_URL` to its connection URL.
+2. From the repository root, check for `data/customers.csv` and `data/events.csv`. If either is missing, run `python -m src.generate` to regenerate the pair.
+ The PostgreSQL import does not require the Python analysis or report steps. From the same directory, run:
 
 ```sh
 : "${DATABASE_URL:?Set DATABASE_URL to the empty PostgreSQL database first}"
