@@ -21,6 +21,7 @@ SELECT checkout_id, event_at, event_type, attempt,
 FROM events
 WHERE event_type IN ('authorization_failed','authorization_succeeded');
 
+-- NULL means no eligible checkouts for that rate. Refunds use all exposed checkouts.
 SELECT variant,
        customer_segment,
        merchant_segment,
