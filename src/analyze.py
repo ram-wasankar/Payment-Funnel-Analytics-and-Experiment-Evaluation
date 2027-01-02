@@ -97,7 +97,11 @@ def summary(facts):
             "sample_ratio": allocation,
             "power_plan": {"baseline": .70, "absolute_mde": .03, "power": .80, "alpha": .05,
                            "required_per_arm": planned, "met": min(len(control), len(treatment)) >= planned},
-            "decision": "candidate for a live experiment" if ready and guardrail and conversion["ci95"][0] > 0 else "inconclusive; retain control",
+            "decision": (
+                "candidate for a live experiment"
+                if ready and guardrail and conversion["ci95"][0] > 0
+                else "inconclusive; retain control"
+            ),
             "decision_scope": "Offline demonstration only; raw ITT conversion is primary, adjusted effect is supporting evidence."}
 
 
