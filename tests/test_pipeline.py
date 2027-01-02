@@ -55,7 +55,10 @@ class PipelineTests(unittest.TestCase):
                 ("refunded", "refund_issued"),
             ]:
                 np.testing.assert_array_equal(rows[sql], expected[python])
-            invalid = db.execute("SELECT COUNT(*) FROM authorization_sequence WHERE authorization_number=2 AND previous_result<>'authorization_failed'").fetchone()[0]
+            invalid = db.execute(
+                "SELECT COUNT(*) FROM authorization_sequence "
+                "WHERE authorization_number=2 AND previous_result<>'authorization_failed'"
+            ).fetchone()[0]
             self.assertEqual(invalid, 0)
             self.assertEqual(db.execute("SELECT COUNT(*) FROM checkout_facts").fetchone()[0], len(self.customers))
 
